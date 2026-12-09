@@ -2,13 +2,14 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>INTEGRA LMS</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        html, body { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
         body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; color: #0f172a; }
         
         /* Custom Scrollbar */
@@ -36,6 +37,9 @@
 
         /* Responsive Mobile Sidebar Drawer & Tables */
         @media (max-width: 767px) {
+            input, select, textarea {
+                font-size: 16px !important;
+            }
             #sidebar {
                 position: fixed;
                 inset: 0 auto 0 0;
