@@ -627,7 +627,7 @@
                 </div>
             </header>
 
-            <main class="flex-1 overflow-y-auto relative p-6 sm:p-8">
+            <main class="flex-1 overflow-y-auto relative p-4 sm:p-8">
                 <div id="sys-banner" class="bg-emerald-50 border border-emerald-200 text-emerald-800 px-4 py-3 rounded-2xl mb-6 text-sm flex justify-between items-center hidden">
                     <span id="sys-banner-text">Mensaje del sistema.</span>
                     <button onclick="document.getElementById('sys-banner').classList.add('hidden')" class="text-emerald-500 hover:text-emerald-700"><i class="ph ph-x"></i></button>
@@ -3656,11 +3656,11 @@
                 ui.avatarFileStore = null;
 
                 container.innerHTML = `
-                    <div class="mb-6"><h2 class="text-2xl font-extrabold text-slate-900">Mi Perfil</h2></div>
-                    <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-sm border border-slate-200 mb-6 border-t-4 border-t-emerald-500 max-w-4xl mx-auto">
-                        <div class="flex flex-col md:flex-row gap-8 items-start">
-                            <div class="flex flex-col items-center gap-3 bg-slate-50 p-6 rounded-2xl border border-slate-200 w-full md:w-auto">
-                                <div class="w-32 h-32 rounded-full border-4 border-white shadow-lg overflow-hidden relative group cursor-pointer bg-slate-100" onclick="document.getElementById('profile-avatar-upload').click()">
+                    <div class="mb-5 sm:mb-6"><h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Mi Perfil</h2></div>
+                    <div class="bg-white p-4 sm:p-8 rounded-2xl shadow-sm border border-slate-200 mb-6 border-t-4 border-t-emerald-500 max-w-4xl mx-auto">
+                        <div class="flex flex-col md:flex-row gap-6 md:gap-8 items-stretch md:items-start">
+                            <div class="flex flex-col items-center gap-3 bg-slate-50 p-5 sm:p-6 rounded-2xl border border-slate-200 w-full md:w-56 flex-shrink-0">
+                                <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full border-4 border-white shadow-lg overflow-hidden relative group cursor-pointer bg-slate-100" onclick="document.getElementById('profile-avatar-upload').click()">
                                     <img id="profile-avatar-preview" src="${security.safeUrl(user.avatar, `https://placehold.co/150x150/e2e8f0/475569?text=${encodeURIComponent(security.esc(user.name.charAt(0)))}`)}" class="w-full h-full object-cover">
                                     <div class="absolute inset-0 bg-slate-900/50 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                                         <i class="ph-fill ph-camera text-white text-2xl mb-1"></i>
@@ -3668,14 +3668,14 @@
                                     </div>
                                 </div>
                                 <input type="file" id="profile-avatar-upload" class="hidden" accept="image/jpeg,image/png,image/webp" onchange="logic.handleAvatarUpload(event, 'profile-avatar-preview')">
-                                <div class="text-center">
+                                <div class="text-center min-w-0 w-full">
                                     <p class="text-sm font-extrabold text-slate-800 uppercase">${security.esc(user.role)}</p>
-                                    <p class="text-xs text-slate-500 mt-0.5">${auth.currentInstitution ? security.esc(auth.currentInstitution.name) : 'Administración Global'}</p>
+                                    <p class="text-xs text-slate-500 mt-0.5 break-words">${auth.currentInstitution ? security.esc(auth.currentInstitution.name) : 'Administración Global'}</p>
                                 </div>
                             </div>
 
-                            <div class="flex-1 w-full space-y-6">
-                                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div class="flex-1 min-w-0 w-full space-y-5 sm:space-y-6">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                                     <div>
                                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nombres</label>
                                         <input type="text" id="prof-name" value="${security.escAttr(user.name)}" class="w-full border border-slate-300 px-3.5 py-2.5 rounded-xl text-sm outline-none focus:border-emerald-500">
@@ -3694,19 +3694,19 @@
                                         <input type="date" id="prof-birth" value="${security.escAttr(user.birthDate || '')}" class="w-full border border-slate-300 px-3.5 py-2.5 rounded-xl text-sm outline-none focus:border-emerald-500">
                                     </div>
                                     ` : ''}
-                                    <div class="${user.role !== 'estudiante' ? 'md:col-span-2' : ''}">
+                                    <div class="${user.role !== 'estudiante' ? 'sm:col-span-2' : ''}">
                                         <label class="block text-xs font-semibold text-slate-700 mb-1.5 flex justify-between"><span>Correo Electrónico</span> <i class="ph-fill ph-lock-key text-slate-400"></i></label>
                                         <input type="email" id="prof-email" value="${security.escAttr(user.email)}" class="w-full border border-slate-200 px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 text-slate-500 outline-none" readonly>
                                     </div>
                                 </div>
 
-                                <div class="bg-slate-50/90 p-5 rounded-2xl border border-slate-200 space-y-4">
+                                <div class="bg-slate-50/90 p-4 sm:p-5 rounded-2xl border border-slate-200 space-y-4">
                                     <div class="flex items-center gap-2 border-b border-slate-200/80 pb-2.5">
-                                        <i class="ph-fill ph-key text-emerald-600 text-lg"></i>
+                                        <i class="ph-fill ph-key text-emerald-600 text-lg flex-shrink-0"></i>
                                         <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Seguridad y Cambio de Contraseña</span>
                                     </div>
                                     <p class="text-xs text-slate-500">Deja estos campos en blanco si deseas mantener tu contraseña actual.</p>
-                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
                                         <div>
                                             <label class="block text-xs font-semibold text-slate-700 mb-1.5">Contraseña Actual</label>
                                             <input type="password" id="prof-pass-current" placeholder="••••••••" class="w-full border border-slate-300 px-3.5 py-2 rounded-xl text-sm bg-white outline-none focus:border-emerald-500">
@@ -3723,8 +3723,8 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="mt-8 flex justify-end pt-4 border-t border-slate-100">
-                            <button onclick="logic.updateProfile()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 rounded-xl text-sm shadow-md shadow-emerald-600/20 transition font-semibold"><i class="ph-bold ph-floppy-disk mr-1"></i> Guardar Cambios</button>
+                        <div class="mt-6 sm:mt-8 flex justify-end pt-4 border-t border-slate-100">
+                            <button onclick="logic.updateProfile()" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 rounded-xl text-sm shadow-md shadow-emerald-600/20 transition font-semibold"><i class="ph-bold ph-floppy-disk mr-1"></i> Guardar Cambios</button>
                         </div>
                     </div>
                 `;
@@ -3754,20 +3754,26 @@
                 let requisitosHtml = reqList.map(req => {
                     if (req.doc) {
                         return `
-                            <div class="flex items-center justify-between p-3.5 border-b border-slate-100">
-                                <div class="flex items-center gap-2.5"><i class="ph-fill ph-check-circle text-emerald-500 text-lg"></i> <span class="text-sm text-slate-700 font-medium">${security.esc(req.title)}</span></div>
-                                <div class="flex items-center gap-2">
-                                    <button onclick="logic.downloadMockDoc(${req.doc.id})" class="text-xs font-bold text-emerald-700 hover:underline"><i class="ph-fill ph-file-pdf"></i> Ver adjunto</button>
-                                    <button onclick="logic.deleteStudentProfileDoc(${req.doc.id}, ${user.id})" class="text-slate-400 hover:text-rose-500 ml-2"><i class="ph ph-trash"></i></button>
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3.5 border-b border-slate-100 last:border-0">
+                                <div class="flex items-start sm:items-center gap-2.5 min-w-0">
+                                    <i class="ph-fill ph-check-circle text-emerald-500 text-lg flex-shrink-0 mt-0.5 sm:mt-0"></i>
+                                    <span class="text-sm text-slate-700 font-medium break-words">${security.esc(req.title)}</span>
+                                </div>
+                                <div class="flex items-center justify-end gap-2 flex-shrink-0">
+                                    <button onclick="logic.downloadMockDoc(${req.doc.id})" class="text-xs font-bold text-emerald-700 hover:underline whitespace-nowrap"><i class="ph-fill ph-file-pdf"></i> Ver adjunto</button>
+                                    <button onclick="logic.deleteStudentProfileDoc(${req.doc.id}, ${user.id})" class="text-slate-400 hover:text-rose-500 p-1"><i class="ph ph-trash"></i></button>
                                 </div>
                             </div>
                         `;
                     } else {
                         return `
-                            <div class="flex items-center justify-between p-3.5 border-b border-slate-100">
-                                <div class="flex items-center gap-2.5"><i class="ph-fill ph-warning-circle text-amber-500 text-lg"></i> <span class="text-sm text-slate-700">${security.esc(req.title)}</span></div>
-                                <div>
-                                    <label class="cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 transition">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3.5 border-b border-slate-100 last:border-0">
+                                <div class="flex items-start sm:items-center gap-2.5 min-w-0">
+                                    <i class="ph-fill ph-warning-circle text-amber-500 text-lg flex-shrink-0 mt-0.5 sm:mt-0"></i>
+                                    <span class="text-sm text-slate-700 break-words">${security.esc(req.title)}</span>
+                                </div>
+                                <div class="flex justify-end flex-shrink-0">
+                                    <label class="cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 transition whitespace-nowrap inline-block">
                                         Cargar Documento
                                         <input type="file" class="hidden" accept="application/pdf" onchange="logic.saveRequiredDoc(${user.id}, '${security.escAttr(req.title)}', this)">
                                     </label>
@@ -3780,32 +3786,32 @@
                 const otrosDocs = docs.filter(d => d.desc !== 'Fotocopia documento de identificación' && d.desc !== 'Certificado de EPS / FOSYGA' && d.desc !== 'Fotocopia de diploma o acta de grado');
 
                 let personalHtml = `
-                    <div class="flex gap-4 border-b border-slate-200 mb-6">
-                        <button onclick="ui.renderStudentDetail(${user.id}, 'personal', 'basica')" class="px-4 py-2 text-sm font-bold border-b-2 transition ${activeSubtab === 'basica' ? 'border-emerald-600 text-emerald-600' : 'border-transparent text-slate-500 hover:text-slate-800'}">Información básica</button>
-                        <button onclick="ui.renderStudentDetail(${user.id}, 'personal', 'documentacion')" class="px-4 py-2 text-sm font-bold border-b-2 transition ${activeSubtab === 'documentacion' ? 'border-emerald-600 text-emerald-600' : 'border-transparent text-slate-500 hover:text-slate-800'}">Documentación</button>
+                    <div class="flex gap-3 sm:gap-4 border-b border-slate-200 mb-5 overflow-x-auto">
+                        <button onclick="ui.renderStudentDetail(${user.id}, 'personal', 'basica')" class="px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold border-b-2 whitespace-nowrap flex-shrink-0 transition ${activeSubtab === 'basica' ? 'border-emerald-600 text-emerald-600' : 'border-transparent text-slate-500 hover:text-slate-800'}">Información básica</button>
+                        <button onclick="ui.renderStudentDetail(${user.id}, 'personal', 'documentacion')" class="px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold border-b-2 whitespace-nowrap flex-shrink-0 transition ${activeSubtab === 'documentacion' ? 'border-emerald-600 text-emerald-600' : 'border-transparent text-slate-500 hover:text-slate-800'}">Documentación</button>
                     </div>
 
                     ${activeSubtab === 'basica' ? `
-                    <div class="flex flex-wrap justify-end gap-3 mb-5">
+                    <div class="flex flex-col sm:flex-row sm:flex-wrap sm:justify-end gap-2.5 mb-5">
                         ${canRecoverAccount ? `
-                        <button onclick="logic.resetUserPassword(${user.id})" class="text-xs text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3.5 py-2 rounded-xl flex items-center gap-1.5 font-bold transition">
+                        <button onclick="logic.resetUserPassword(${user.id})" class="text-xs text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-3.5 py-2.5 sm:py-2 rounded-xl flex items-center justify-center gap-1.5 font-bold transition">
                             <i class="ph-bold ph-envelope-simple"></i> Enviar enlace de acceso
                         </button>` : ''}
-                        <button onclick="logic.openStudentModal(${user.id})" class="text-xs text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3.5 py-2 rounded-xl flex items-center gap-1.5 font-bold transition">
+                        <button onclick="logic.openStudentModal(${user.id})" class="text-xs text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3.5 py-2.5 sm:py-2 rounded-xl flex items-center justify-center gap-1.5 font-bold transition">
                             <i class="ph-bold ph-pencil-simple"></i> Editar información personal
                         </button>
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3.5 text-sm">
-                        <div class="flex"><span class="w-32 font-semibold text-slate-500">Nombres:</span> <span class="text-slate-800 font-medium">${security.esc(user.name)}</span></div>
-                        <div class="flex"><span class="w-32 font-semibold text-slate-500">Apellidos:</span> <span class="text-slate-800 font-medium">${security.esc(user.lastName || '-')}</span></div>
-                        <div class="flex"><span class="w-32 font-semibold text-slate-500">Identificación:</span> <span class="text-slate-800 font-mono">${docText || '-'}</span></div>
-                        <div class="flex"><span class="w-32 font-semibold text-slate-500">Sexo:</span> <span class="text-slate-800">${user.sexo === 'M' ? 'Masculino' : user.sexo === 'F' ? 'Femenino' : '-'}</span></div>
-                        <div class="flex"><span class="w-32 font-semibold text-slate-500">Teléfono:</span> <span class="text-slate-800">${security.esc(user.tel || '-')}</span></div>
-                        <div class="flex"><span class="w-32 font-semibold text-slate-500">Celular:</span> <span class="text-slate-800">${security.esc(user.cel || '-')}</span></div>
-                        <div class="flex"><span class="w-32 font-semibold text-slate-500">Correo:</span> <span class="text-slate-800">${security.esc(user.email)}</span></div>
-                        <div class="flex"><span class="w-32 font-semibold text-slate-500">Dirección:</span> <span class="text-slate-800">${security.esc(user.dir || '-')}</span></div>
-                        <div class="flex"><span class="w-32 font-semibold text-slate-500">Nacimiento:</span> <span class="text-slate-800">${security.esc(user.birthDate || '-')}</span></div>
-                        <div class="flex"><span class="w-32 font-semibold text-slate-500">Barrio:</span> <span class="text-slate-800">${security.esc(user.barrio || '-')}</span></div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3 text-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2 pb-2.5 border-b border-slate-100 sm:border-0 sm:pb-0 min-w-0"><span class="text-xs sm:text-sm sm:w-32 sm:flex-shrink-0 font-semibold text-slate-500">Nombres:</span> <span class="text-slate-800 font-medium break-words min-w-0">${security.esc(user.name)}</span></div>
+                        <div class="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2 pb-2.5 border-b border-slate-100 sm:border-0 sm:pb-0 min-w-0"><span class="text-xs sm:text-sm sm:w-32 sm:flex-shrink-0 font-semibold text-slate-500">Apellidos:</span> <span class="text-slate-800 font-medium break-words min-w-0">${security.esc(user.lastName || '-')}</span></div>
+                        <div class="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2 pb-2.5 border-b border-slate-100 sm:border-0 sm:pb-0 min-w-0"><span class="text-xs sm:text-sm sm:w-32 sm:flex-shrink-0 font-semibold text-slate-500">Identificación:</span> <span class="text-slate-800 font-mono break-all min-w-0">${docText || '-'}</span></div>
+                        <div class="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2 pb-2.5 border-b border-slate-100 sm:border-0 sm:pb-0 min-w-0"><span class="text-xs sm:text-sm sm:w-32 sm:flex-shrink-0 font-semibold text-slate-500">Sexo:</span> <span class="text-slate-800 min-w-0">${user.sexo === 'M' ? 'Masculino' : user.sexo === 'F' ? 'Femenino' : '-'}</span></div>
+                        <div class="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2 pb-2.5 border-b border-slate-100 sm:border-0 sm:pb-0 min-w-0"><span class="text-xs sm:text-sm sm:w-32 sm:flex-shrink-0 font-semibold text-slate-500">Teléfono:</span> <span class="text-slate-800 break-words min-w-0">${security.esc(user.tel || '-')}</span></div>
+                        <div class="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2 pb-2.5 border-b border-slate-100 sm:border-0 sm:pb-0 min-w-0"><span class="text-xs sm:text-sm sm:w-32 sm:flex-shrink-0 font-semibold text-slate-500">Celular:</span> <span class="text-slate-800 break-words min-w-0">${security.esc(user.cel || '-')}</span></div>
+                        <div class="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2 pb-2.5 border-b border-slate-100 sm:border-0 sm:pb-0 min-w-0"><span class="text-xs sm:text-sm sm:w-32 sm:flex-shrink-0 font-semibold text-slate-500">Correo:</span> <span class="text-slate-800 break-all min-w-0">${security.esc(user.email)}</span></div>
+                        <div class="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2 pb-2.5 border-b border-slate-100 sm:border-0 sm:pb-0 min-w-0"><span class="text-xs sm:text-sm sm:w-32 sm:flex-shrink-0 font-semibold text-slate-500">Dirección:</span> <span class="text-slate-800 break-words min-w-0">${security.esc(user.dir || '-')}</span></div>
+                        <div class="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2 pb-2.5 border-b border-slate-100 sm:border-0 sm:pb-0 min-w-0"><span class="text-xs sm:text-sm sm:w-32 sm:flex-shrink-0 font-semibold text-slate-500">Nacimiento:</span> <span class="text-slate-800 min-w-0">${security.esc(user.birthDate || '-')}</span></div>
+                        <div class="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2 pb-2.5 border-b border-slate-100 sm:border-0 sm:pb-0 min-w-0"><span class="text-xs sm:text-sm sm:w-32 sm:flex-shrink-0 font-semibold text-slate-500">Barrio:</span> <span class="text-slate-800 break-words min-w-0">${security.esc(user.barrio || '-')}</span></div>
                     </div>
                     ` : `
                     <p class="text-sm text-slate-600 mb-4">Documentación requerida y certificados adjuntos al estudiante.</p>
@@ -3813,7 +3819,7 @@
                     <div class="border border-slate-200 rounded-2xl overflow-hidden">
                         <div class="bg-slate-50 p-3.5 border-b border-slate-200 font-bold text-slate-800 text-sm">Otros Documentos y Certificados</div>
                         <div class="p-4 border-b border-slate-200 bg-white">
-                            <div class="flex flex-col md:flex-row gap-3 items-end">
+                            <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-end">
                                 <div class="flex-1 w-full">
                                     <label class="block text-xs font-semibold text-slate-600 mb-1">Descripción del Archivo</label>
                                     <input type="text" id="prof-doc-desc" class="w-full border border-slate-300 p-2.5 rounded-xl text-sm focus:border-emerald-500 outline-none" placeholder="Ej. Acta de Grado, Certificado de Notas...">
@@ -3828,12 +3834,12 @@
                         <div class="p-0">
                             ${otrosDocs.length === 0 ? '<p class="text-sm text-slate-400 text-center py-6">No hay otros documentos cargados en el perfil.</p>' :
                                 otrosDocs.map(d => `
-                                    <div class="flex items-center justify-between p-3.5 border-b border-slate-100 hover:bg-slate-50">
-                                        <div>
-                                            <p class="text-sm font-bold text-slate-800">${security.esc(d.desc)}</p>
-                                            <p class="text-xs text-slate-500 font-mono"><i class="ph-fill ph-file-pdf text-rose-500 mr-1"></i>${security.esc(d.fileName)} &bull; ${security.esc(d.uploadDate)}</p>
+                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3.5 border-b border-slate-100 last:border-0 hover:bg-slate-50">
+                                        <div class="min-w-0">
+                                            <p class="text-sm font-bold text-slate-800 break-words">${security.esc(d.desc)}</p>
+                                            <p class="text-xs text-slate-500 font-mono break-all"><i class="ph-fill ph-file-pdf text-rose-500 mr-1"></i>${security.esc(d.fileName)} &bull; ${security.esc(d.uploadDate)}</p>
                                         </div>
-                                        <div class="flex items-center gap-2">
+                                        <div class="flex items-center justify-end gap-2 flex-shrink-0">
                                             <button onclick="logic.downloadMockDoc(${d.id})" class="text-emerald-700 hover:bg-emerald-100 px-3 py-1.5 bg-emerald-50 rounded-xl text-xs transition font-semibold">Descargar</button>
                                             <button onclick="logic.deleteStudentProfileDoc(${d.id}, ${user.id})" class="text-rose-500 hover:bg-rose-50 p-1.5 rounded-xl text-xs transition"><i class="ph ph-trash"></i></button>
                                         </div>
@@ -3873,7 +3879,7 @@
                                     <tr class="border-b border-slate-50 hover:bg-slate-50/60">
                                         <td class="p-3.5 font-semibold text-slate-800">${idx + 1}. ${security.esc(m.nombre)}</td>
                                         <td class="p-3.5 text-xs text-slate-600">${notasText}</td>
-                                        <td class="p-3.5 text-right font-extrabold ${avg === null ? 'text-slate-400' : (avg >= 3.0 ? 'text-emerald-600' : 'text-rose-600')}">${avg !== null ? avg.toFixed(2) : '--'}</td>
+                                        <td class="p-3.5 text-right font-extrabold whitespace-nowrap ${avg === null ? 'text-slate-400' : (avg >= 3.0 ? 'text-emerald-600' : 'text-rose-600')}">${avg !== null ? avg.toFixed(2) : '--'}</td>
                                     </tr>
                                 `;
                             }).join('') + (unassigned.length > 0 ? (() => {
@@ -3883,7 +3889,7 @@
                                     <tr class="border-b border-slate-50">
                                         <td class="p-3.5 font-semibold text-slate-700">Evaluaciones Generales</td>
                                         <td class="p-3.5 text-xs text-slate-600">${unassigned.map(g => `${security.esc(g.desc)}: <strong>${security.esc(g.grade)}</strong>`).join(' · ')}</td>
-                                        <td class="p-3.5 text-right font-extrabold ${avg >= 3.0 ? 'text-emerald-600' : 'text-rose-600'}">${avg.toFixed(2)}</td>
+                                        <td class="p-3.5 text-right font-extrabold whitespace-nowrap ${avg >= 3.0 ? 'text-emerald-600' : 'text-rose-600'}">${avg.toFixed(2)}</td>
                                     </tr>
                                 `;
                             })() : '');
@@ -3893,20 +3899,22 @@
                             academicHtml += `
                                 <div class="border border-slate-200 rounded-2xl mb-5 overflow-hidden">
                                     <div class="bg-slate-50 p-4 border-b border-slate-200 flex flex-wrap justify-between items-center gap-3">
-                                        <div>
-                                            <h4 class="font-bold text-slate-900">${security.esc(prog.nombre)}</h4>
+                                        <div class="min-w-0">
+                                            <h4 class="font-bold text-slate-900 break-words">${security.esc(prog.nombre)}</h4>
                                             <p class="text-xs text-slate-500">Salón: ${security.esc(a.salon || 'N/A')} · Promedio General: <strong class="text-slate-800">${generalAvg}</strong></p>
                                         </div>
-                                        <span class="bg-emerald-100 text-emerald-800 text-[11px] uppercase font-bold px-3 py-1 rounded-full">Matriculado</span>
+                                        <span class="bg-emerald-100 text-emerald-800 text-[11px] uppercase font-bold px-3 py-1 rounded-full flex-shrink-0">Matriculado</span>
                                     </div>
-                                    <table class="w-full text-left text-sm bg-white">
-                                        <thead class="border-b border-slate-100 text-xs text-slate-500 uppercase">
-                                            <tr><th class="p-3.5">Módulo</th><th class="p-3.5">Notas Registradas</th><th class="p-3.5 text-right">Corte Módulo</th></tr>
-                                        </thead>
-                                        <tbody>
-                                            ${progModules.length === 0 && unassigned.length === 0 ? `<tr><td colspan="3" class="p-5 text-center text-slate-400 text-xs">Este programa aún no tiene módulos definidos.</td></tr>` : rowsHtml}
-                                        </tbody>
-                                    </table>
+                                    <div class="overflow-x-auto">
+                                        <table class="w-full min-w-[480px] text-left text-sm bg-white">
+                                            <thead class="border-b border-slate-100 text-xs text-slate-500 uppercase">
+                                                <tr><th class="p-3.5">Módulo</th><th class="p-3.5">Notas Registradas</th><th class="p-3.5 text-right">Corte Módulo</th></tr>
+                                            </thead>
+                                            <tbody>
+                                                ${progModules.length === 0 && unassigned.length === 0 ? `<tr><td colspan="3" class="p-5 text-center text-slate-400 text-xs">Este programa aún no tiene módulos definidos.</td></tr>` : rowsHtml}
+                                            </tbody>
+                                        </table>
+                                    </div>
                                 </div>
                             `;
                         }
@@ -3917,15 +3925,15 @@
                 const totalPaid = payments.reduce((acc, curr) => acc + curr.amount, 0);
 
                 let financeHtml = `
-                    <div class="flex justify-between items-start mb-6 border-b border-slate-200 pb-4">
+                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-6 border-b border-slate-200 pb-4">
                         <div class="bg-emerald-50 px-5 py-3 rounded-2xl border border-emerald-200">
                             <p class="text-[11px] font-bold text-emerald-700 uppercase tracking-wider">Total Pagado</p>
                             <p class="text-2xl font-extrabold text-emerald-600">$ ${totalPaid.toLocaleString('es-CO')}</p>
                         </div>
-                        <button onclick="ui.printAllReceipts(${user.id})" class="border border-slate-300 text-slate-600 hover:bg-slate-50 px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition"><i class="ph-bold ph-printer"></i> Imprimir estado general</button>
+                        <button onclick="ui.printAllReceipts(${user.id})" class="w-full sm:w-auto border border-slate-300 text-slate-600 hover:bg-slate-50 px-3.5 py-2.5 sm:py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition"><i class="ph-bold ph-printer"></i> Imprimir estado general</button>
                     </div>
 
-                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 mb-6 flex flex-col sm:flex-row gap-3 items-end">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 mb-6 flex flex-col sm:flex-row gap-3 items-stretch sm:items-end">
                         <div class="flex-[2] w-full">
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Concepto del pago</label>
                             <input type="text" id="prof-pay-desc" class="w-full border border-slate-300 p-2.5 rounded-xl text-sm outline-none bg-white focus:border-emerald-500" placeholder="Ej. Pensión Mes de Mayo">
@@ -3937,26 +3945,30 @@
                         <button onclick="logic.saveStudentPaymentProfile(${user.id})" class="bg-emerald-600 text-white hover:bg-emerald-700 px-5 py-2.5 rounded-xl text-sm font-semibold transition shadow-sm w-full sm:w-auto">+ Registrar Pago</button>
                     </div>
 
-                    <table class="w-full text-left text-sm">
-                        <thead class="border-b border-slate-200 text-xs text-slate-500 uppercase">
-                            <tr><th class="py-2.5 px-2">N° Recibo</th><th class="py-2.5 px-2">Fecha</th><th class="py-2.5 px-2">Detalle Pago</th><th class="py-2.5 px-2 text-right">Valor</th></tr>
-                        </thead>
-                        <tbody>
-                            ${payments.length === 0 ? `<tr><td colspan="4" class="py-8 text-center text-slate-400">Sin pagos registrados.</td></tr>` :
-                                payments.reverse().map(p => `
-                                    <tr class="border-b border-slate-50 hover:bg-slate-50">
-                                        <td class="py-3 px-2 font-mono text-xs text-emerald-700 font-bold">${security.esc(p.ref || '-')}</td>
-                                        <td class="py-3 px-2 text-slate-500 text-xs">${security.esc(p.date)}</td>
-                                        <td class="py-3 px-2 text-slate-800 font-medium">${security.esc(p.desc)}</td>
-                                        <td class="py-3 px-2 text-right font-bold text-slate-800 flex items-center justify-end gap-3">
-                                            $ ${Number(p.amount).toLocaleString('es-CO')}
-                                            <button onclick="ui.printReceipt(${p.id})" class="text-slate-400 hover:text-slate-700"><i class="ph-bold ph-printer"></i></button>
-                                        </td>
-                                    </tr>
-                                `).join('')
-                            }
-                        </tbody>
-                    </table>
+                    <div class="overflow-x-auto border border-slate-100 rounded-xl">
+                        <table class="w-full min-w-[520px] text-left text-sm">
+                            <thead class="bg-slate-50/80 border-b border-slate-200 text-xs text-slate-500 uppercase">
+                                <tr><th class="py-2.5 px-3">N° Recibo</th><th class="py-2.5 px-3">Fecha</th><th class="py-2.5 px-3">Detalle Pago</th><th class="py-2.5 px-3 text-right">Valor</th></tr>
+                            </thead>
+                            <tbody>
+                                ${payments.length === 0 ? `<tr><td colspan="4" class="py-8 text-center text-slate-400">Sin pagos registrados.</td></tr>` :
+                                    payments.reverse().map(p => `
+                                        <tr class="border-b border-slate-50 hover:bg-slate-50">
+                                            <td class="py-3 px-3 font-mono text-xs text-emerald-700 font-bold whitespace-nowrap">${security.esc(p.ref || '-')}</td>
+                                            <td class="py-3 px-3 text-slate-500 text-xs whitespace-nowrap">${security.esc(p.date)}</td>
+                                            <td class="py-3 px-3 text-slate-800 font-medium">${security.esc(p.desc)}</td>
+                                            <td class="py-3 px-3 text-right font-bold text-slate-800 whitespace-nowrap">
+                                                <span class="inline-flex items-center justify-end gap-2.5">
+                                                    <span>$ ${Number(p.amount).toLocaleString('es-CO')}</span>
+                                                    <button onclick="ui.printReceipt(${p.id})" class="text-slate-400 hover:text-slate-700 p-1"><i class="ph-bold ph-printer"></i></button>
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    `).join('')
+                                }
+                            </tbody>
+                        </table>
+                    </div>
                 `;
 
                 container.innerHTML = `
@@ -3964,26 +3976,26 @@
                         <button onclick="ui.renderUsers()" class="text-slate-500 hover:text-slate-900 text-sm flex items-center gap-1.5 font-semibold transition"><i class="ph-bold ph-arrow-left"></i> Volver a gestión de usuarios</button>
                     </div>
                     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                        <div class="p-6 border-b border-slate-200 flex items-start gap-6 relative bg-gradient-to-r from-slate-50 to-white">
-                            <div class="absolute left-0 top-0 w-2 h-full bg-emerald-500"></div>
-                            <div class="flex-1 pl-2">
-                                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 uppercase mb-2 leading-none">${fullNames}</h2>
-                                <div class="flex flex-wrap items-center gap-2.5 mb-3">
-                                    <span class="bg-slate-100 text-slate-700 font-mono text-xs px-2.5 py-1 rounded-lg border border-slate-200 font-semibold">${docText || 'Sin Documento'}</span>
+                        <div class="p-4 sm:p-6 border-b border-slate-200 flex flex-col-reverse sm:flex-row items-center sm:items-start gap-4 sm:gap-6 relative bg-gradient-to-r from-slate-50 to-white">
+                            <div class="absolute left-0 top-0 w-1.5 sm:w-2 h-full bg-emerald-500"></div>
+                            <div class="flex-1 min-w-0 w-full pl-2 text-center sm:text-left">
+                                <h2 class="text-xl sm:text-3xl font-extrabold text-slate-900 uppercase mb-2 leading-tight break-words">${fullNames}</h2>
+                                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mb-2.5">
+                                    <span class="bg-slate-100 text-slate-700 font-mono text-xs px-2.5 py-1 rounded-lg border border-slate-200 font-semibold break-all">${docText || 'Sin Documento'}</span>
                                     <span class="text-emerald-700 bg-emerald-50 font-bold text-xs px-2.5 py-1 rounded-full border border-emerald-200 flex items-center gap-1"><i class="ph-fill ph-check-circle"></i> Activo</span>
                                 </div>
-                                <p class="text-slate-500 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5"><i class="ph-duotone ph-graduation-cap text-lg text-emerald-600"></i> Estudiante</p>
+                                <p class="text-slate-500 text-xs font-bold uppercase tracking-wider flex items-center justify-center sm:justify-start gap-1.5"><i class="ph-duotone ph-graduation-cap text-lg text-emerald-600"></i> Estudiante</p>
                             </div>
-                            <img src="${avatarSrc}" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover shadow-md bg-slate-100 border-2 border-white">
+                            <img src="${avatarSrc}" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover shadow-md bg-slate-100 border-2 border-white flex-shrink-0">
                         </div>
 
-                        <div class="flex border-b border-slate-200 px-6 pt-3 gap-6 overflow-x-auto">
-                            <button onclick="ui.renderStudentDetail(${user.id}, 'personal')" class="pb-3 text-sm font-bold border-b-2 whitespace-nowrap transition ${activeTab === 'personal' ? 'border-emerald-600 text-emerald-600' : 'border-transparent text-slate-500 hover:text-slate-800'}">Información personal</button>
-                            <button onclick="ui.renderStudentDetail(${user.id}, 'academica')" class="pb-3 text-sm font-bold border-b-2 whitespace-nowrap transition ${activeTab === 'academica' ? 'border-emerald-600 text-emerald-600' : 'border-transparent text-slate-500 hover:text-slate-800'}">Información académica</button>
-                            <button onclick="ui.renderStudentDetail(${user.id}, 'financiera')" class="pb-3 text-sm font-bold border-b-2 whitespace-nowrap transition ${activeTab === 'financiera' ? 'border-emerald-600 text-emerald-600' : 'border-transparent text-slate-500 hover:text-slate-800'}">Información financiera</button>
+                        <div class="flex border-b border-slate-200 px-4 sm:px-6 pt-3 gap-4 sm:gap-6 overflow-x-auto">
+                            <button onclick="ui.renderStudentDetail(${user.id}, 'personal')" class="pb-3 text-xs sm:text-sm font-bold border-b-2 whitespace-nowrap flex-shrink-0 transition ${activeTab === 'personal' ? 'border-emerald-600 text-emerald-600' : 'border-transparent text-slate-500 hover:text-slate-800'}">Información personal</button>
+                            <button onclick="ui.renderStudentDetail(${user.id}, 'academica')" class="pb-3 text-xs sm:text-sm font-bold border-b-2 whitespace-nowrap flex-shrink-0 transition ${activeTab === 'academica' ? 'border-emerald-600 text-emerald-600' : 'border-transparent text-slate-500 hover:text-slate-800'}">Información académica</button>
+                            <button onclick="ui.renderStudentDetail(${user.id}, 'financiera')" class="pb-3 text-xs sm:text-sm font-bold border-b-2 whitespace-nowrap flex-shrink-0 transition ${activeTab === 'financiera' ? 'border-emerald-600 text-emerald-600' : 'border-transparent text-slate-500 hover:text-slate-800'}">Información financiera</button>
                         </div>
 
-                        <div class="p-6 bg-white min-h-[400px]">
+                        <div class="p-4 sm:p-6 bg-white min-h-[360px]">
                             ${activeTab === 'personal' ? personalHtml : activeTab === 'academica' ? academicHtml : financeHtml}
                         </div>
                     </div>
