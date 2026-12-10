@@ -75,10 +75,32 @@
         .online-pulse { animation: pulse-dot 2s infinite; }
 
         @media print {
-            body * { visibility: hidden; }
-            #print-area, #print-area * { visibility: visible; }
-            #print-area { position: absolute; left: 0; top: 0; width: 100%; }
-            #app-view, #sys-modal, #student-modal, #staff-modal, #token-reset-modal, #chat-windows-dock { display: none !important; }
+            html, body {
+                height: auto !important;
+                min-height: 0 !important;
+                overflow: visible !important;
+                background: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            body > *:not(#print-area) {
+                display: none !important;
+            }
+            #print-area {
+                display: block !important;
+                visibility: visible !important;
+                position: static !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 20px !important;
+                background: #ffffff !important;
+                color: #0f172a !important;
+                box-shadow: none !important;
+            }
+            #print-area * {
+                visibility: visible !important;
+            }
         }
     </style>
 </head>
@@ -4013,11 +4035,14 @@
             },
 
             printReceipt: (id) => {
-                const record = db.get('accounting').find(r => r.id === id);
-                if (!record) return;
-                const user = db.get('users').find(u => u.id === record.studentId);
+                const record = db.get('accounting').find(r => String(r.id) === String(id));
+                if (!record) return ui.showModal('Aviso', 'No se encontró el recibo seleccionado.');
+                const user = db.get('users').find(u => String(u.id) === String(record.studentId));
                 const userName = user ? `${security.esc(user.name)} ${security.esc(user.lastName || '')}` : 'Estudiante';
                 const instName = auth.currentInstitution ? security.esc(auth.currentInstitution.name) : 'INTEGRA LMS';
+
+                const existingPrint = document.getElementById('print-area');
+                if (existingPrint) existingPrint.remove();
 
                 const printArea = document.createElement('div');
                 printArea.id = 'print-area';
@@ -4061,19 +4086,34 @@
                     </div>
                 `;
                 document.body.appendChild(printArea);
-                window.print();
-                document.body.removeChild(printArea);
+
+                const cleanup = () => {
+                    const el = document.getElementById('print-area');
+                    if (el) el.remove();
+                    window.removeEventListener('afterprint', cleanup);
+                };
+                window.addEventListener('afterprint', cleanup);
+
+                requestAnimationFrame(() => {
+                    setTimeout(() => {
+                        window.print();
+                        setTimeout(cleanup, 1500);
+                    }, 80);
+                });
             },
 
             printAllReceipts: (studentId) => {
-                const user = db.get('users').find(u => u.id === studentId);
+                const user = db.get('users').find(u => String(u.id) === String(studentId));
                 if (!user) return;
-                const payments = db.get('accounting').filter(r => r.studentId === studentId && r.type === 'ingreso');
+                const payments = db.get('accounting').filter(r => String(r.studentId) === String(studentId) && r.type === 'ingreso');
                 if (payments.length === 0) return ui.showModal('Aviso', 'El estudiante no tiene pagos registrados para imprimir.');
 
                 const userName = `${security.esc(user.name)} ${security.esc(user.lastName || '')}`;
                 const instName = auth.currentInstitution ? security.esc(auth.currentInstitution.name) : 'INTEGRA LMS';
                 const totalPaid = payments.reduce((sum, p) => sum + Number(p.amount), 0);
+
+                const existingPrint = document.getElementById('print-area');
+                if (existingPrint) existingPrint.remove();
 
                 const printArea = document.createElement('div');
                 printArea.id = 'print-area';
@@ -4119,8 +4159,20 @@
                     </div>
                 `;
                 document.body.appendChild(printArea);
-                window.print();
-                document.body.removeChild(printArea);
+
+                const cleanup = () => {
+                    const el = document.getElementById('print-area');
+                    if (el) el.remove();
+                    window.removeEventListener('afterprint', cleanup);
+                };
+                window.addEventListener('afterprint', cleanup);
+
+                requestAnimationFrame(() => {
+                    setTimeout(() => {
+                        window.print();
+                        setTimeout(cleanup, 1500);
+                    }, 80);
+                });
             }
         };
 
